@@ -10,7 +10,7 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "14.5"
+    PostgrestVersion: "17.1"
   }
   public: {
     Tables: {
@@ -26,6 +26,7 @@ export type Database = {
           resend_message_id: string | null
           sent_at: string
         }
+        ComputedFields: never
         Insert: {
           cargo_tracking_id: string
           customer_account_id: string
@@ -87,6 +88,7 @@ export type Database = {
           processing_date: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           arrival_date?: string | null
           cargo_description?: string | null
@@ -160,6 +162,7 @@ export type Database = {
           total_revenue_qr: number | null
           total_weight_kg: number | null
         }
+        ComputedFields: never
         Insert: {
           city?: string | null
           collection_date?: string
@@ -218,6 +221,7 @@ export type Database = {
           id: string
           name: string
         }
+        ComputedFields: never
         Insert: {
           country?: string
           created_at?: string
@@ -248,6 +252,7 @@ export type Database = {
           updated_at: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           activated_at?: string | null
           activated_by?: string | null
@@ -284,6 +289,7 @@ export type Database = {
           is_active: boolean
           name: string
         }
+        ComputedFields: never
         Insert: {
           country: string
           created_at?: string
@@ -316,6 +322,7 @@ export type Database = {
           total_gross_weight_kg: number | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           book_no?: string | null
           consignee_name?: string | null
@@ -353,7 +360,7 @@ export type Database = {
           assigned_date: string | null
           assigned_to_driver: string | null
           assigned_to_sales_rep: string | null
-          available_pages: Json
+          available_pages: NonNullable<Json>
           book_number: string
           country: string
           country_id_number: string | null
@@ -369,11 +376,12 @@ export type Database = {
           updated_at: string
           whatsapp_number: string | null
         }
+        ComputedFields: never
         Insert: {
           assigned_date?: string | null
           assigned_to_driver?: string | null
           assigned_to_sales_rep?: string | null
-          available_pages?: Json
+          available_pages?: NonNullable<Json>
           book_number: string
           country: string
           country_id_number?: string | null
@@ -393,7 +401,7 @@ export type Database = {
           assigned_date?: string | null
           assigned_to_driver?: string | null
           assigned_to_sales_rep?: string | null
-          available_pages?: Json
+          available_pages?: NonNullable<Json>
           book_number?: string
           country?: string
           country_id_number?: string | null
@@ -425,6 +433,7 @@ export type Database = {
           weight_kg: number | null
           width_inches: number | null
         }
+        ComputedFields: never
         Insert: {
           country?: string | null
           created_at?: string
@@ -474,6 +483,7 @@ export type Database = {
           updated_at: string
           warehouse: string | null
         }
+        ComputedFields: never
         Insert: {
           amount_paid?: number
           balance_after?: number | null
@@ -552,6 +562,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           country?: string | null
           created_at?: string
@@ -602,6 +613,7 @@ export type Database = {
           weight: number | null
           width: number | null
         }
+        ComputedFields: never
         Insert: {
           box_number?: number | null
           container_running_number?: string | null
@@ -745,6 +757,7 @@ export type Database = {
           warehouse: string | null
           whatsapp_number: string | null
         }
+        ComputedFields: never
         Insert: {
           banking_date?: string | null
           book_number?: string | null
@@ -910,6 +923,7 @@ export type Database = {
           operation: string | null
           title: string | null
         }
+        ComputedFields: never
         Insert: {
           country: string
           created_at?: string
@@ -936,19 +950,20 @@ export type Database = {
         Row: {
           created_at: string
           id: string
-          job_data: Json
+          job_data: NonNullable<Json>
           schedule_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
-          job_data?: Json
+          job_data?: NonNullable<Json>
           schedule_id: string
         }
         Update: {
           created_at?: string
           id?: string
-          job_data?: Json
+          job_data?: NonNullable<Json>
           schedule_id?: string
         }
         Relationships: [
@@ -977,6 +992,7 @@ export type Database = {
           updated_at: string
           vehicle: string
         }
+        ComputedFields: never
         Insert: {
           country?: string
           created_at?: string
@@ -1023,6 +1039,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           assigned_date?: string
           book_number: string
@@ -1062,6 +1079,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           container_number: string
           created_at?: string
@@ -1101,6 +1119,7 @@ export type Database = {
           user_id: string
           vehicle: Json | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           customer_id?: string | null
@@ -1149,6 +1168,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           amount?: number
           created_at?: string
@@ -1209,6 +1229,7 @@ export type Database = {
           vessel: string | null
           weight: number | null
         }
+        ComputedFields: never
         Insert: {
           amount_paid?: number
           bl?: string | null
@@ -1279,6 +1300,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
@@ -1306,6 +1328,7 @@ export type Database = {
           updated_at: string
           vehicle_number: string
         }
+        ComputedFields: never
         Insert: {
           cost?: number | null
           created_at?: string
@@ -1357,6 +1380,7 @@ export type Database = {
           updated_at: string
           warehouse_received_date: string
         }
+        ComputedFields: never
         Insert: {
           cargo_type?: string
           country: string
@@ -1447,6 +1471,7 @@ export type Database = {
           total_paid: number | null
           warehouse: string | null
         }
+        ComputedFields: never
         Relationships: []
       }
       staff_annual_performance: {
@@ -1466,6 +1491,7 @@ export type Database = {
           total_weight_kg: number | null
           year: number | null
         }
+        ComputedFields: never
         Relationships: []
       }
       staff_daily_performance: {
@@ -1485,6 +1511,7 @@ export type Database = {
           total_volume_cbm: number | null
           total_weight_kg: number | null
         }
+        ComputedFields: never
         Relationships: []
       }
       staff_monthly_performance: {
@@ -1506,6 +1533,7 @@ export type Database = {
           total_weight_kg: number | null
           year: number | null
         }
+        ComputedFields: never
         Relationships: []
       }
       staff_weekly_performance: {
@@ -1525,6 +1553,7 @@ export type Database = {
           total_weight_kg: number | null
           week_start: string | null
         }
+        ComputedFields: never
         Relationships: []
       }
       sudan_customs_manifest: {
@@ -1543,6 +1572,7 @@ export type Database = {
           total_volume: number | null
           total_weight: number | null
         }
+        ComputedFields: never
         Insert: {
           book_number?: string | null
           consignee_name?: string | null
@@ -1590,6 +1620,7 @@ export type Database = {
           week_start: string | null
           year: number | null
         }
+        ComputedFields: never
         Relationships: []
       }
     }
