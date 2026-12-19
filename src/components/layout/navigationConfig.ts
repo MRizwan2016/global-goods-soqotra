@@ -181,6 +181,7 @@ export const navigationSections: NavigationSections = {
         title: "TUNISIA",
         items: [
           { name: "DASHBOARD", path: "/tunisia" },
+          { name: "LA GOULETTE EXPORT DESK", path: "/tunisia/roro" },
         ],
       },
       {

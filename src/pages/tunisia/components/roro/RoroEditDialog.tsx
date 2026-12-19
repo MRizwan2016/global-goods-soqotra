@@ -76,74 +76,74 @@ const RoroEditDialog: React.FC<Props> = ({ open, shipment, defaultSr, onClose, o
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div>
-            <Label>SR No.</Label>
-            <Input type="number" value={String(form.sr ?? "")} onChange={(e) => set("sr", e.target.value ? Number(e.target.value) : null)} />
+            <Label htmlFor="roro-sr-no">SR No.</Label>
+            <Input id="roro-sr-no" type="number" value={String(form.sr ?? "")} onChange={(e) => set("sr", e.target.value ? Number(e.target.value) : null)} />
           </div>
           <div>
-            <Label>Export Plate</Label>
-            <Input value={String(form.plate ?? "")} onChange={(e) => set("plate", e.target.value)} />
+            <Label htmlFor="roro-export-plate">Export Plate</Label>
+            <Input id="roro-export-plate" value={String(form.plate ?? "")} onChange={(e) => set("plate", e.target.value)} />
           </div>
           <div>
-            <Label>B/L Number</Label>
-            <Input value={String(form.bl ?? "")} onChange={(e) => set("bl", e.target.value)} />
+            <Label htmlFor="roro-b-l-number">B/L Number</Label>
+            <Input id="roro-b-l-number" value={String(form.bl ?? "")} onChange={(e) => set("bl", e.target.value)} />
           </div>
 
           <div className="md:col-span-2">
-            <Label>Consignee</Label>
-            <Input value={String(form.consignee ?? "")} onChange={(e) => set("consignee", e.target.value)} />
+            <Label htmlFor="roro-consignee">Consignee</Label>
+            <Input id="roro-consignee" value={String(form.consignee ?? "")} onChange={(e) => set("consignee", e.target.value)} />
           </div>
           <div>
-            <Label>Passport / ID</Label>
-            <Input value={String(form.passport ?? "")} onChange={(e) => set("passport", e.target.value)} />
+            <Label htmlFor="roro-passport-id">Passport / ID</Label>
+            <Input id="roro-passport-id" value={String(form.passport ?? "")} onChange={(e) => set("passport", e.target.value)} />
           </div>
 
           <div className="md:col-span-2">
-            <Label>Vehicle Description</Label>
-            <Input value={String(form.description ?? "")} onChange={(e) => set("description", e.target.value)} />
+            <Label htmlFor="roro-vehicle-description">Vehicle Description</Label>
+            <Input id="roro-vehicle-description" value={String(form.description ?? "")} onChange={(e) => set("description", e.target.value)} />
           </div>
           <div>
-            <Label>Model Year</Label>
-            <Input type="number" value={String(form.model ?? "")} onChange={(e) => set("model", e.target.value ? Number(e.target.value) : null)} />
+            <Label htmlFor="roro-model-year">Model Year</Label>
+            <Input id="roro-model-year" type="number" value={String(form.model ?? "")} onChange={(e) => set("model", e.target.value ? Number(e.target.value) : null)} />
           </div>
 
           <div>
-            <Label>Colour</Label>
-            <Input value={String(form.colour ?? "")} onChange={(e) => set("colour", e.target.value)} />
+            <Label htmlFor="roro-colour">Colour</Label>
+            <Input id="roro-colour" value={String(form.colour ?? "")} onChange={(e) => set("colour", e.target.value)} />
           </div>
           <div className="md:col-span-2">
-            <Label>Chassis Number</Label>
-            <Input value={String(form.chassis ?? "")} onChange={(e) => set("chassis", e.target.value)} />
+            <Label htmlFor="roro-chassis-number">Chassis Number</Label>
+            <Input id="roro-chassis-number" value={String(form.chassis ?? "")} onChange={(e) => set("chassis", e.target.value)} />
           </div>
 
           <div>
-            <Label>CBM</Label>
-            <Input type="number" step="0.001" value={String(form.cbm ?? 0)} onChange={(e) => set("cbm", Number(e.target.value))} />
+            <Label htmlFor="roro-cbm">CBM</Label>
+            <Input id="roro-cbm" type="number" step="0.001" value={String(form.cbm ?? 0)} onChange={(e) => set("cbm", Number(e.target.value))} />
           </div>
           <div>
-            <Label>Weight (KG)</Label>
-            <Input type="number" value={String(form.weight ?? 0)} onChange={(e) => set("weight", Number(e.target.value))} />
+            <Label htmlFor="roro-weight-kg">Weight (KG)</Label>
+            <Input id="roro-weight-kg" type="number" value={String(form.weight ?? 0)} onChange={(e) => set("weight", Number(e.target.value))} />
           </div>
           <div>
-            <Label>Vessel / Voyage</Label>
-            <Input value={String(form.vessel ?? "")} onChange={(e) => set("vessel", e.target.value)} />
-          </div>
-
-          <div>
-            <Label>Loading Status</Label>
-            <Input value={String(form.loading_status ?? "")} onChange={(e) => set("loading_status", e.target.value)} placeholder="LOADED" />
-          </div>
-          <div>
-            <Label>Freight (QAR)</Label>
-            <Input type="number" value={String(form.freight ?? 0)} onChange={(e) => set("freight", Number(e.target.value))} />
-          </div>
-          <div>
-            <Label>Storage (QAR)</Label>
-            <Input type="number" value={String(form.storage_charges ?? 0)} onChange={(e) => set("storage_charges", Number(e.target.value))} />
+            <Label htmlFor="roro-vessel-voyage">Vessel / Voyage</Label>
+            <Input id="roro-vessel-voyage" value={String(form.vessel ?? "")} onChange={(e) => set("vessel", e.target.value)} />
           </div>
 
           <div>
-            <Label>Amount Paid (QAR)</Label>
-            <Input type="number" value={String(form.amount_paid ?? 0)} onChange={(e) => set("amount_paid", Number(e.target.value))} />
+            <Label htmlFor="roro-loading-status">Loading Status</Label>
+            <Input id="roro-loading-status" value={String(form.loading_status ?? "")} onChange={(e) => set("loading_status", e.target.value)} placeholder="LOADED" />
+          </div>
+          <div>
+            <Label htmlFor="roro-freight-qar">Freight (QAR)</Label>
+            <Input id="roro-freight-qar" type="number" value={String(form.freight ?? 0)} onChange={(e) => set("freight", Number(e.target.value))} />
+          </div>
+          <div>
+            <Label htmlFor="roro-storage-qar">Storage (QAR)</Label>
+            <Input id="roro-storage-qar" type="number" value={String(form.storage_charges ?? 0)} onChange={(e) => set("storage_charges", Number(e.target.value))} />
+          </div>
+
+          <div>
+            <Label htmlFor="roro-amount-paid-qar">Amount Paid (QAR)</Label>
+            <Input id="roro-amount-paid-qar" type="number" value={String(form.amount_paid ?? 0)} onChange={(e) => set("amount_paid", Number(e.target.value))} />
           </div>
           <div className="flex items-end gap-6 md:col-span-2">
             <div className="flex items-center gap-2">
@@ -157,8 +157,8 @@ const RoroEditDialog: React.FC<Props> = ({ open, shipment, defaultSr, onClose, o
           </div>
 
           <div className="md:col-span-3">
-            <Label>Notes</Label>
-            <Textarea value={String(form.notes ?? "")} onChange={(e) => set("notes", e.target.value)} />
+            <Label htmlFor="roro-notes">Notes</Label>
+            <Textarea id="roro-notes" value={String(form.notes ?? "")} onChange={(e) => set("notes", e.target.value)} />
           </div>
         </div>
 

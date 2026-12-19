@@ -1,4 +1,5 @@
 
+import { Link } from "react-router-dom";
 import React, { useState, useEffect } from "react";
 import Layout from "@/components/layout/Layout";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -745,6 +746,7 @@ const TunisiaDashboard: React.FC = () => {
         </p>
       </div>
       
+      <Button asChild className="mb-6"><Link to="/tunisia/roro"><Ship className="mr-2 h-4 w-4" />La Goulette Export Desk — RORO Vehicles</Link></Button>
       {/* Search functionality */}
       <div className="mb-6">
         <div className="relative max-w-md">

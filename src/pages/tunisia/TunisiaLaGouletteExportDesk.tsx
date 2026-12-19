@@ -1,4 +1,6 @@
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { useMemo, useRef, useState } from "react";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { useSearchParams } from "react-router-dom";
 import Layout from "@/components/layout/Layout";
 import CountryBackButton from "@/components/ui/country-back-button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -33,11 +35,18 @@ const FILTERS: { key: FilterKey; label: string }[] = [
 const safeStr = (v: unknown) => (v === null || v === undefined ? "" : String(v));
 
 const TunisiaLaGouletteExportDesk: React.FC = () => {
-  const [rows, setRows] = useState<RoroShipment[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [search, setSearch] = useState("");
-  const [filter, setFilter] = useState<FilterKey>("all");
-  const [vesselFilter, setVesselFilter] = useState("all");
+  const queryClient = useQueryClient();
+  const saveMutation = useMutation({ mutationFn: ({ id, input }: { id?: string; input: RoroShipmentInput }) => id ? TunisiaRoroService.update(id, input) : TunisiaRoroService.create(input), onSuccess: () => queryClient.invalidateQueries({ queryKey: ["tunisia-roro"] }) });
+  const deleteMutation = useMutation({ mutationFn: TunisiaRoroService.remove, onSuccess: () => queryClient.invalidateQueries({ queryKey: ["tunisia-roro"] }) });
+  const { data: rows = [], isLoading: loading, error, refetch } = useQuery({ queryKey: ["tunisia-roro"], queryFn: TunisiaRoroService.list });
+  const [params, setParams] = useSearchParams();
+  const search = params.get("search") || "";
+  const filter = (params.get("filter") || "all") as FilterKey;
+  const vesselFilter = params.get("vessel") || "all";
+  const changeParam = (key: string, value: string) => setParams(prev => { const next = new URLSearchParams(prev); next.set(key, value); return next; }, { replace: true });
+  const setSearch = (v: string) => changeParam("search", v);
+  const setFilter = (v: FilterKey) => changeParam("filter", v);
+  const setVesselFilter = (v: string) => changeParam("vessel", v);
 
   const [editOpen, setEditOpen] = useState(false);
   const [editing, setEditing] = useState<RoroShipment | null>(null);
@@ -50,19 +59,7 @@ const TunisiaLaGouletteExportDesk: React.FC = () => {
   const uploadRef = useRef<HTMLInputElement>(null);
   const uploadTarget = useRef<RoroShipment | null>(null);
 
-  const load = async () => {
-    setLoading(true);
-    try {
-      setRows(await TunisiaRoroService.list());
-    } catch (e) {
-      console.error(e);
-      toast.error("Could not load the shipment list.");
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  useEffect(() => { load(); }, []);
+  const load = async () => { await refetch(); };
 
   const vessels = useMemo(
     () => Array.from(new Set(rows.map((r) => safeStr(r.vessel)).filter(Boolean))).sort(),
@@ -80,7 +77,7 @@ const TunisiaLaGouletteExportDesk: React.FC = () => {
       if (filter === "swb-issued" && !r.swb_issued) return false;
       if (filter === "swb-pending" && r.swb_issued) return false;
       if (filter === "balance" && bal <= 0) return false;
-      if (filter === "doc-missing" && (r.swb_doc_name || r.swb_doc_url)) return false;
+      if (filter === "doc-missing" && r.swb_doc_url) return false;
 
       if (!term) return true;
       return [r.plate, r.consignee, r.description, r.chassis, r.bl, r.vessel, r.passport]
@@ -91,7 +88,7 @@ const TunisiaLaGouletteExportDesk: React.FC = () => {
   const stats = useMemo(() => {
     const released = rows.filter((r) => r.released).length;
     const swb = rows.filter((r) => r.swb_issued).length;
-    const docs = rows.filter((r) => r.swb_doc_name || r.swb_doc_url).length;
+    const docs = rows.filter((r) => r.swb_doc_url).length;
     const fullyPaid = rows.filter((r) => roroBalance(r) <= 0).length;
     const outstanding = rows.reduce((sum, r) => sum + Math.max(0, roroBalance(r)), 0);
     return { total: rows.length, released, pending: rows.length - released, swb, docs, fullyPaid, outstanding };
@@ -106,10 +103,10 @@ const TunisiaLaGouletteExportDesk: React.FC = () => {
   const handleSave = async (input: RoroShipmentInput) => {
     try {
       if (editing) {
-        await TunisiaRoroService.update(editing.id, input);
+        await saveMutation.mutateAsync({ id: editing.id, input });
         toast.success("Shipment updated.");
       } else {
-        await TunisiaRoroService.create(input);
+        await saveMutation.mutateAsync({ input });
         toast.success("Shipment added.");
       }
       setEditOpen(false);
@@ -124,7 +121,7 @@ const TunisiaLaGouletteExportDesk: React.FC = () => {
   const handleDelete = async () => {
     if (!deleteTarget) return;
     try {
-      await TunisiaRoroService.remove(deleteTarget.id);
+      await deleteMutation.mutateAsync(deleteTarget.id);
       toast.success("Shipment deleted.");
       setDeleteTarget(null);
       await load();
@@ -237,21 +234,22 @@ const TunisiaLaGouletteExportDesk: React.FC = () => {
         </CardContent>
       </Card>
 
+      {error && <p role="alert" className="mb-4 text-destructive">Could not load shipments. Please refresh.</p>}
       <Card>
         <CardContent className="p-0 overflow-x-auto">
           <table className="w-full text-xs">
             <thead className="bg-muted">
               <tr className="text-left">
-                {["SR", "PLATE", "CONSIGNEE", "VEHICLE", "CHASSIS #", "B/L NO.", "VESSEL/VOYAGE", "SWB/DOCUMENT", "STATUS", "FREIGHT", "STORAGE", "TOTAL", "PAID", "BALANCE", "ACTIONS"].map((h) => (
+                {["SR", "PLATE", "CONSIGNEE", "VEHICLE", "CHASSIS #", "B/L NO.", "VESSEL/VOYAGE", "SWB/DOCUMENT", "STATUS", "FREIGHT", "STORAGE", "TOTAL", "PAID", "BALANCE", "PAYMENT", "ACTIONS"].map((h) => (
                   <th key={h} className="px-3 py-2 whitespace-nowrap font-semibold">{h}</th>
                 ))}
               </tr>
             </thead>
             <tbody>
               {loading ? (
-                <tr><td colSpan={15} className="px-3 py-8 text-center text-muted-foreground">Loading shipments...</td></tr>
+                <tr><td colSpan={16} className="px-3 py-8 text-center text-muted-foreground">Loading shipments...</td></tr>
               ) : filtered.length === 0 ? (
-                <tr><td colSpan={15} className="px-3 py-8 text-center text-muted-foreground">No shipments match this view.</td></tr>
+                <tr><td colSpan={16} className="px-3 py-8 text-center text-muted-foreground">No shipments match this view.</td></tr>
               ) : filtered.map((r) => {
                 const bal = roroBalance(r);
                 return (
@@ -272,7 +270,7 @@ const TunisiaLaGouletteExportDesk: React.FC = () => {
                           {r.swb_issued ? "SWB ISSUED" : "SWB PENDING"}
                         </Badge>
                         {r.swb_doc_url ? (
-                          <button className="text-primary underline text-left" onClick={() => window.open(safeStr(r.swb_doc_url), "_blank")}>
+                          <button className="text-primary underline text-left" onClick={() => TunisiaRoroService.openDocument(safeStr(r.swb_doc_url)).catch(() => toast.error("Could not open the document."))}>
                             <FileText className="h-3 w-3 inline mr-1" />View doc
                           </button>
                         ) : r.swb_doc_name ? (
@@ -293,18 +291,19 @@ const TunisiaLaGouletteExportDesk: React.FC = () => {
                     <td className="px-3 py-2 font-semibold">{roroTotal(r).toLocaleString()}</td>
                     <td className="px-3 py-2 text-green-700">{Number(r.amount_paid || 0).toLocaleString()}</td>
                     <td className={`px-3 py-2 font-semibold ${bal > 0 ? "text-destructive" : "text-green-700"}`}>{bal.toLocaleString()}</td>
-                    <td className="px-3 py-2">
+                    <td className="px-3 py-2"><Badge variant={bal <= 0 ? "default" : "destructive"}>{bal <= 0 ? "PAID" : Number(r.amount_paid) > 0 ? "PARTIAL" : "UNPAID"}</Badge></td>
+                    <td className="px-3 py-2 sticky right-0 bg-background">
                       <div className="flex gap-1">
-                        <Button size="icon" variant="ghost" title="Preview" onClick={() => { setPreviewing(r); setPreviewOpen(true); }}>
+                        <Button size="icon" variant="ghost" aria-label="Preview" title="Preview" onClick={() => { setPreviewing(r); setPreviewOpen(true); }}>
                           <Eye className="h-4 w-4" />
                         </Button>
-                        <Button size="icon" variant="ghost" title="Edit" onClick={() => { setEditing(r); setEditOpen(true); }}>
+                        <Button size="icon" variant="ghost" aria-label="Edit" title="Edit" onClick={() => { setEditing(r); setEditOpen(true); }}>
                           <Pencil className="h-4 w-4" />
                         </Button>
                         <Button size="icon" variant="ghost" title="Upload SWB document" onClick={() => triggerUpload(r)}>
                           <Upload className="h-4 w-4" />
                         </Button>
-                        <Button size="icon" variant="ghost" title="Delete" onClick={() => setDeleteTarget(r)}>
+                        <Button size="icon" variant="ghost" aria-label="Delete" title="Delete" onClick={() => setDeleteTarget(r)}>
                           <Trash2 className="h-4 w-4 text-destructive" />
                         </Button>
                       </div>

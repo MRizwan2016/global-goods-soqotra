@@ -1,3 +1,5 @@
+import { TunisiaRoroService } from "../../services/TunisiaRoroService";
+import { toast } from "sonner";
 import React from "react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
@@ -11,7 +13,7 @@ interface Props {
 }
 
 const Row: React.FC<{ label: string; value: React.ReactNode }> = ({ label, value }) => (
-  <div className="flex justify-between border-b border-dashed py-1 text-sm">
+  <div className="row flex justify-between border-b border-dashed py-1 text-sm">
     <span className="text-muted-foreground">{label}</span>
     <span className="font-medium text-right">{value}</span>
   </div>
@@ -26,7 +28,7 @@ const RoroPreviewDialog: React.FC<Props> = ({ open, shipment, onClose }) => {
     if (!el) return;
     const win = window.open("", "_blank", "width=900,height=1000");
     if (!win) return;
-    win.document.write(`<html><head><title>RORO Shipment ${String(s.plate || "")}</title>
+    win.document.write(`<html><head><title>RORO Shipment ${String(s.plate || "").replace(/[<>&"]/g, "")}</title>
       <style>
         @page { size: A4; margin: 12mm; }
         body { font-family: Arial, Helvetica, sans-serif; color: #111; }
@@ -80,7 +82,7 @@ const RoroPreviewDialog: React.FC<Props> = ({ open, shipment, onClose }) => {
             <Printer className="h-4 w-4 mr-2" /> Print / Save as PDF (A4)
           </Button>
           {s.swb_doc_url && (
-            <Button variant="outline" onClick={() => window.open(String(s.swb_doc_url), "_blank")}>
+            <Button variant="outline" onClick={() => TunisiaRoroService.openDocument(String(s.swb_doc_url)).catch(() => toast.error("Could not open the document."))}>
               <FileText className="h-4 w-4 mr-2" /> View SWB Document
             </Button>
           )}
